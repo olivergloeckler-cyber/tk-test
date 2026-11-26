@@ -2,176 +2,834 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TK Handwerkerteam – Ihr zuverlässiger Ansprechpartner rund ums Handwerk in Erlangen und Umgebung.">
-    <title>TK Handwerkerteam | Handwerk mit Qualität</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191b">
+  <meta name="description" content="TK Handwerkerteam – Zuverlässige Handwerksarbeiten, Reparaturen und Unterstützung rund ums Haus in Erlangen und Umgebung.">
+  <title>TK Handwerkerteam | Handwerk mit Qualität</title>
 
-    <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --dark: #17191b;
+      --dark-soft: #222528;
+      --orange: #f28b2c;
+      --white: #fff;
+      --light: #f5f5f3;
+      --gray: #777b7e;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(90%, var(--max));
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .header {
+      background: var(--dark);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #ffffff15;
+    }
+
+    .navbar {
+      max-width: 1300px;
+      margin: auto;
+      min-height: 86px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .logo-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      background: var(--orange);
+      color: var(--dark);
+      border-radius: 7px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-button {
+      border: 1px solid var(--orange);
+      padding: 12px 25px;
+      border-radius: 4px;
+    }
+
+    .nav-button:hover {
+      background: var(--orange);
+      color: var(--dark) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--dark);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+      padding-top: 75px;
+      padding-bottom: 75px;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 23px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 5.5vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -2.5px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span,
+    .contact-section h2 span {
+      color: var(--orange);
+    }
+
+    .hero-description {
+      color: #b9babb;
+      font-size: 17px;
+      max-width: 490px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 25px;
+      font-size: 14px;
+      font-weight: 750;
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .button-primary {
+      background: var(--orange);
+      color: var(--dark);
+    }
+
+    .button-primary:hover {
+      background: #ffa64f;
+      transform: translateY(-3px);
+    }
+
+    .button-secondary {
+      border: 1px solid #ffffff50;
+      color: white;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .hero-visual {
+      min-height: 440px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      background:
+        linear-gradient(0deg, #17191be8, transparent 75%),
+        url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid #ffffff20;
+    }
+
+    .hero-visual-content {
+      position: relative;
+      padding: 35px;
+    }
+
+    .hero-visual-content span {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero-visual-content h2 {
+      color: white;
+      font-size: 30px;
+      margin-top: 8px;
+    }
+
+    /* TRUST */
+
+    .trust-section {
+      background: var(--orange);
+    }
+
+    .trust-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 30px 0;
+    }
+
+    .trust-item {
+      text-align: center;
+      border-right: 1px solid #17191b30;
+    }
+
+    .trust-item:last-child {
+      border: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 18px;
+      color: var(--dark);
+    }
+
+    .trust-item span {
+      font-size: 13px;
+      color: #40372f;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+      font-size: clamp(36px, 4.5vw, 54px);
+      line-height: 1.13;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .section-heading p,
+    .about-content p {
+      color: var(--gray);
+      font-size: 16px;
+    }
+
+    /* SERVICES */
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 38px 32px;
+      background: var(--light);
+      border: 1px solid #eaeaea;
+      min-height: 285px;
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--orange);
+      box-shadow: 0 15px 35px #0000000c;
+    }
+
+    .service-number {
+      color: var(--orange);
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .service-card h3 {
+      font-size: 23px;
+      line-height: 1.35;
+      margin: 30px 0 15px;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* ABOUT */
+
+    .about-section {
+      background: var(--light);
+      padding: 100px 0;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .about-image {
+      min-height: 470px;
+      background:
+        linear-gradient(#17191b20, #17191b20),
+        url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1100&q=85")
+        center/cover;
+      border-radius: 4px;
+    }
+
+    .about-content h2 {
+      margin-bottom: 25px;
+    }
+
+    .about-content p {
+      margin-bottom: 17px;
+    }
+
+    .about-content .button {
+      margin-top: 17px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      padding: 110px 20px;
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .contact-section p {
+      color: #b9babb;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    /* FOOTER */
+
+    .footer {
+      background: #101214;
+      color: white;
+      padding: 35px 5%;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .footer p,
+    .footer a:not(.logo) {
+      color: #a4a5a5;
+      font-size: 13px;
+    }
+
+    .footer a:hover {
+      color: var(--orange);
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 75px;
+      }
+
+      .hero-visual {
+        min-height: 350px;
+      }
+
+      .about-inner {
+        gap: 40px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        min-height: 72px;
+      }
+
+      .logo {
+        font-size: 12px;
+        gap: 10px;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--dark);
+        padding: 25px 5% 30px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        border-top: 1px solid #ffffff20;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 8px 0;
+      }
+
+      .nav-button {
+        text-align: center;
+      }
+
+      .hero-inner {
+        min-height: auto;
+        padding-top: 75px;
+        padding-bottom: 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 290px;
+      }
+
+      .trust-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .trust-item {
+        border-right: 0;
+        border-bottom: 1px solid #17191b30;
+        padding-bottom: 15px;
+      }
+
+      .trust-item:last-child {
+        border: 0;
+      }
+
+      .section,
+      .about-section {
+        padding: 75px 0;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 300px;
+      }
+
+      .contact-section {
+        padding: 80px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header class="header">
-        <nav class="navbar">
-            <a href="#" class="logo">
-                <span class="logo-icon">TK</span>
-                <span>HANDWERKERTEAM</span>
-            </a>
+<header class="header">
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">TK</span>
+      <span>HANDWERKERTEAM</span>
+    </a>
 
-            <div class="nav-links">
-                <a href="#leistungen">Leistungen</a>
-                <a href="#ueber-uns">Über uns</a>
-                <a href="#kontakt" class="nav-button">Kontakt</a>
-            </div>
-        </nav>
-    </header>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Menü öffnen" aria-expanded="false">
+      ☰
+    </button>
 
-    <main>
+    <div class="nav-links" id="navLinks">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#kontakt" class="nav-button">Kontakt</a>
+    </div>
+  </nav>
+</header>
 
-        <!-- Startbereich -->
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">IHR HANDWERKERTEAM IN ERLANGEN</span>
+<main>
 
-                <h1>Gute Arbeit.<br>
-                    <span>Starke Ergebnisse.</span>
-                </h1>
+  <section class="hero">
+    <div class="container hero-inner">
 
-                <p>
-                    Zuverlässiges Handwerk, persönliche Beratung
-                    und Qualität, auf die Sie sich verlassen können.
-                </p>
+      <div class="reveal">
+        <span class="eyebrow">Ihr Handwerkerteam in Erlangen</span>
 
-                <div class="hero-buttons">
-                    <a href="#kontakt" class="button-primary">
-                        Jetzt anfragen →
-                    </a>
-                    <a href="#leistungen" class="button-secondary">
-                        Leistungen entdecken
-                    </a>
-                </div>
-            </div>
+        <h1>
+          Gute Arbeit.<br>
+          <span>Starke Ergebnisse.</span>
+        </h1>
 
-            <div class="hero-image">
-                <div class="image-overlay">
-                    <span>TK HANDWERKERTEAM</span>
-                    <strong>Handwerk, das überzeugt.</strong>
-                </div>
-            </div>
-        </section>
+        <p class="hero-description">
+          Zuverlässiges Handwerk, persönliche Beratung
+          und Qualität, auf die Sie sich verlassen können.
+          Wir unterstützen Sie bei Ihren Projekten rund ums Haus.
+        </p>
 
-        <!-- Vorteile -->
-        <section class="trust-section">
-            <div>
-                <strong>Persönlich</strong>
-                <span>Direkter Kontakt</span>
-            </div>
-            <div>
-                <strong>Zuverlässig</strong>
-                <span>Engagierte Arbeit</span>
-            </div>
-            <div>
-                <strong>Regional</strong>
-                <span>Aus Erlangen</span>
-            </div>
-        </section>
-
-        <!-- Leistungen -->
-        <section class="section" id="leistungen">
-            <div class="section-heading">
-                <span class="eyebrow">UNSER ANGEBOT</span>
-                <h2>Was können wir<br>für Sie tun?</h2>
-                <p>
-                    Entdecken Sie unser Leistungsspektrum.
-                    Wir beraten Sie gerne zu Ihrem Vorhaben.
-                </p>
-            </div>
-
-            <div class="service-grid">
-                <article class="service-card">
-                    <span class="service-number">01</span>
-                    <h3>Arbeiten rund ums Haus</h3>
-<p>
-    Praktische Unterstützung bei handwerklichen
-    Arbeiten und Projekten rund um Ihre Immobilie.
-</p>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-number">02</span>
-                    <h3>Reparatur &amp; Instandhaltung</h3>
-<p>
-    Zuverlässige Hilfe bei Reparaturen und
-    anfallenden Instandhaltungsarbeiten.
-</p>
-                </article>
-
-                <article class="service-card">
-                    <span class="service-number">03</span>
-                    <h3>Individuelle Handwerksarbeiten</h3>
-<p>
-    Flexible Lösungen für unterschiedliche
-    handwerkliche Herausforderungen.
-</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Über uns -->
-        <section class="about-section" id="ueber-uns">
-            <div class="about-image"></div>
-
-            <div class="about-content">
-                <span class="eyebrow">ÜBER UNS</span>
-                <h2>Handwerk mit<br>Leidenschaft.</h2>
-                <p>
-                    Das TK-Handwerkerteam steht für
-                    engagierte Arbeit und persönliche
-                    Betreuung.
-                </p>
-                <p>
-                    Lernen Sie unser Unternehmen kennen
-                    und sprechen Sie mit uns über Ihr Projekt.
-                </p>
-                <a href="#kontakt" class="button-primary">
-                    Kontakt aufnehmen →
-                </a>
-            </div>
-        </section>
-
-        <!-- Kontakt -->
-        <section class="contact-section" id="kontakt">
-            <span class="eyebrow">WIR FREUEN UNS AUF SIE</span>
-            <h2>Sie haben ein Projekt?<br>
-                <span>Wir hören zu.</span>
-            </h2>
-
-            <p>
-                Kontaktieren Sie uns für eine unverbindliche
-                Anfrage.
-            </p>
-
-            <a href="tel:017684661071" class="button-primary">
-                Jetzt anrufen →
-            </a>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="logo">
-            <span class="logo-icon">TK</span>
-            <span>HANDWERKERTEAM</span>
+        <div class="hero-buttons">
+          <a href="#kontakt" class="button button-primary">
+            Jetzt anfragen →
+          </a>
+          <a href="#leistungen" class="button button-secondary">
+            Leistungen entdecken
+          </a>
         </div>
+      </div>
 
-        <p>© 2026 TK Handwerkerteam</p>
-        <a href="#kontakt">Kontakt</a>
-    </footer>
+      <div class="hero-visual reveal">
+        <div class="hero-visual-content">
+          <span>TK HANDWERKERTEAM</span>
+          <h2>Handwerk, das überzeugt.</h2>
+        </div>
+      </div>
 
-    <script src="script.js"></script>
+    </div>
+  </section>
+
+  <section class="trust-section">
+    <div class="container trust-inner">
+      <div class="trust-item">
+        <strong>Persönlich</strong>
+        <span>Direkter Kontakt</span>
+      </div>
+
+      <div class="trust-item">
+        <strong>Zuverlässig</strong>
+        <span>Engagierte Arbeit</span>
+      </div>
+
+      <div class="trust-item">
+        <strong>Regional</strong>
+        <span>Aus Erlangen</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leistungen">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="eyebrow">Unser Angebot</span>
+        <h2>Was können wir<br>für Sie tun?</h2>
+        <p>
+          Entdecken Sie unser Leistungsspektrum.
+          Wir beraten Sie gerne persönlich zu Ihrem Vorhaben.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal">
+          <span class="service-number">01</span>
+          <h3>Arbeiten rund ums Haus</h3>
+          <p>
+            Praktische Unterstützung bei handwerklichen
+            Arbeiten und Projekten rund um Ihre Immobilie.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">02</span>
+          <h3>Reparatur &amp; Instandhaltung</h3>
+          <p>
+            Zuverlässige Hilfe bei Reparaturen und
+            anfallenden Instandhaltungsarbeiten.
+          </p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-number">03</span>
+          <h3>Individuelle Handwerksarbeiten</h3>
+          <p>
+            Flexible Lösungen für unterschiedliche
+            handwerkliche Herausforderungen.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="ueber-uns">
+    <div class="container about-inner">
+
+      <div class="about-image reveal"></div>
+
+      <div class="about-content reveal">
+        <span class="eyebrow">Über uns</span>
+        <h2>Handwerk mit<br>Leidenschaft.</h2>
+
+        <p>
+          Das TK-Handwerkerteam steht für engagierte Arbeit,
+          persönliche Betreuung und zuverlässige Unterstützung.
+        </p>
+
+        <p>
+          Ob kleinere Reparatur oder individuelles Projekt:
+          Wir nehmen uns Zeit für Ihr Anliegen und besprechen
+          gemeinsam die passende Lösung.
+        </p>
+
+        <a href="#kontakt" class="button button-primary">
+          Kontakt aufnehmen →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section" id="kontakt">
+    <span class="eyebrow">Wir freuen uns auf Sie</span>
+
+    <h2>
+      Sie haben ein Projekt?<br>
+      <span>Wir hören zu.</span>
+    </h2>
+
+    <p>
+      Kontaktieren Sie uns für eine unverbindliche Anfrage.
+    </p>
+
+    <a href="tel:+4917684661071" class="button button-primary">
+      Jetzt anrufen →
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <a href="#" class="logo">
+      <span class="logo-icon">TK</span>
+      <span>HANDWERKERTEAM</span>
+    </a>
+
+    <p>© <span id="year"></span> TK Handwerkerteam</p>
+
+    <a href="#kontakt">Kontakt</a>
+
+  </div>
+</footer>
+
+<script>
+  // Mobiles Navigationsmenü
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Menü schließen" : "Menü öffnen"
+    );
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  // Menü nach Auswahl schließen
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  // Automatisches Jahr
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Dezente Scroll-Animationen
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+</script>
 
 </body>
 </html>
